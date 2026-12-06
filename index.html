@@ -426,7 +426,7 @@ window.GOGO_PUSH_APP_ID = "36bc7f3e-119d-417a-aa59-857940358560";
 
   var buildUrl = "Build";
   // 빌드마다 바뀌는 번호 (WebBuild.cs 가 채움): 업데이트 직후 옛 파일과 새 파일이 섞여 받아지지 않게
-  var gogoV = "?v=202612060922";
+  var gogoV = "?v=202612060952";
   var config = {
     dataUrl: buildUrl + "/Web.data.unityweb" + gogoV,
     frameworkUrl: buildUrl + "/Web.framework.js.unityweb" + gogoV,
@@ -665,7 +665,7 @@ window.GOGO_PUSH_APP_ID = "36bc7f3e-119d-417a-aa59-857940358560";
     createUnityInstance(canvas, config, function (p) {
       gogoLoad.progress(gogoPre + p * (1 - gogoPre)); gogoLive.st(p < 0.9 ? "load" : "start");   // CRASHMARK
     }).then(function (instance) {
-      window.gogoInstance = instance; gogoLazyFetch();   // LAZY2 (처음 온 사람은 여기서부터 뒤에서) gogoLive.st("game");   // CRASHMARK
+      window.gogoInstance = instance; window.gogoLazyFetch = gogoLazyFetch; if (gogoBack) gogoLazyFetch();   // LAZYLATE 처음 온 사람은 게임이 부를 때 (첫 모험 뒤) gogoLive.st("game");   // CRASHMARK
       gogoLS("gogo.loadok", String(+(gogoLS("gogo.loadok") || 0) + 1)); gogoLoadNote({ s: Math.round((Date.now() - gogoT0) / 1000) });   // INAPPOUT 받기 기록
       gogoFastFree();
       gogoLoad.progress(1);
