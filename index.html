@@ -426,7 +426,7 @@ window.GOGO_PUSH_APP_ID = "36bc7f3e-119d-417a-aa59-857940358560";
 
   var buildUrl = "Build";
   // 빌드마다 바뀌는 번호 (WebBuild.cs 가 채움): 업데이트 직후 옛 파일과 새 파일이 섞여 받아지지 않게
-  var gogoV = "?v=202612071841";
+  var gogoV = "?v=202612101049";
   var config = {
     dataUrl: buildUrl + "/Web.data.unityweb" + gogoV,
     frameworkUrl: buildUrl + "/Web.framework.js.unityweb" + gogoV,
@@ -435,7 +435,7 @@ window.GOGO_PUSH_APP_ID = "36bc7f3e-119d-417a-aa59-857940358560";
     autoSyncPersistentDataPath: true,   // 저장 파일은 바뀔 때 유니티가 알아서 IndexedDB 로 (아이폰 'dst.entries' 동기화 오류 줄이기)
     companyName: "DefaultCompany",
     productName: "고고 다이노",
-    productVersion: "1.0.17",
+    productVersion: "1.0.18",
     matchWebGLToCanvasSize: true,
     devicePixelRatio: isPhone ? (function () { /* SHARPUI 11-06: 캔버스는 기기 배율 그대로(최대 3 · 320만 픽셀), 3D 무게는 GogoSharpK 로 예전과 같게 */ var d = window.devicePixelRatio || 1, a = Math.max(1, innerWidth * innerHeight); var o = Math.max(1, Math.min(d, 2, Math.sqrt(1800000 / a))); if (/[?&]dpr2=1/.test(location.search)) { window.gogoSharpK = 1; return o; } var n = Math.max(o, Math.min(d, 3, Math.sqrt(3200000 / a))); window.gogoSharpK = o / n; return n; })() : (/[?&]hd=1/.test(location.search) ? (window.devicePixelRatio || 1) : Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3686400 / Math.max(1, innerWidth * innerHeight))))),   // 폰 발열 줄이기 (폰은 배율 2, 태블릿은 약 180만 픽셀까지) · PC는 배율 2·약 370만 픽셀까지 (노트북 발열, ?hd=1 이면 원래대로)
   };
